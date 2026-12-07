@@ -21,7 +21,8 @@ if ($needsBuild) {
 
 $appCandidates = @(
     "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe",
-    "$env:LOCALAPPDATA\Programs\Antigravity\Antigravity.exe"
+    "$env:LOCALAPPDATA\Programs\Antigravity\Antigravity.exe",
+    "$env:ProgramFiles\Antigravity\Antigravity.exe"
 )
 $antigravityExe = $appCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $antigravityExe) {

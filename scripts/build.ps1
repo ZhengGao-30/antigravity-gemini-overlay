@@ -44,20 +44,26 @@ if (-not (Test-Path $csc)) {
     throw "C# compiler not found at $csc (.NET Framework 4.x x64 required)."
 }
 
-$running = Get-Process -Name "AntigravityOverlay" -ErrorAction SilentlyContinue
+$srcFile = Join-Path $RootDir "overlay\AntigravityOverlay.cs"
+$outExe = Join-Path $RootDir "AntigravityOverlay.exe"
+$coreDll = Join-Path $RootDir "Microsoft.Web.WebView2.Core.dll"
+$winFormsDll = Join-Path $RootDir "Microsoft.Web.WebView2.WinForms.dll"
+
+$running = Get-Process -Name "AntigravityOverlay" -ErrorAction SilentlyContinue | Where-Object {
+    try {
+        $_.Path -and [string]::Equals($_.Path, $outExe, [System.StringComparison]::OrdinalIgnoreCase)
+    } catch {
+        $false
+    }
+}
 if ($running) {
     Write-Host "Stopping running AntigravityOverlay process before compilation..."
     $running | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 300
 }
 
-$srcFile = Join-Path $RootDir "overlay\AntigravityOverlay.cs"
-$outExe = Join-Path $RootDir "AntigravityOverlay.exe"
-$coreDll = Join-Path $RootDir "Microsoft.Web.WebView2.Core.dll"
-$winFormsDll = Join-Path $RootDir "Microsoft.Web.WebView2.WinForms.dll"
-
 Write-Host "Compiling AntigravityOverlay.exe..."
-& $csc /nologo /platform:x64 /target:winexe /optimize+ `
+& $csc /nologo /utf8output /codepage:65001 /platform:x64 /target:winexe /optimize+ `
     "/out:$outExe" `
     "/r:$coreDll" `
     "/r:$winFormsDll" `

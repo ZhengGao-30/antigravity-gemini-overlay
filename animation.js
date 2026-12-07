@@ -185,7 +185,16 @@
   const audio = new AudioEngine();
 
   // ---------- Asset Loading (Direct Disk in Overlay Mode, Bundle on file://) ----------
-  let meteorPath = [[0.5, 0.5]];
+  let meteorPath = [
+    [-0.14, 0.1399], [-0.0196, 0.0539], [0.0779, 0.0417], [0.1626, 0.0734], [0.2449, 0.1193],
+    [0.3351, 0.1498], [0.4377, 0.1473], [0.5404, 0.1319], [0.6276, 0.1309], [0.6842, 0.1703],
+    [0.7058, 0.2528], [0.6974, 0.3598], [0.6647, 0.4725], [0.613, 0.5716], [0.5463, 0.6353],
+    [0.4616, 0.63], [0.3818, 0.5615], [0.3624, 0.4873], [0.4146, 0.4399], [0.5099, 0.4267],
+    [0.6185, 0.4546], [0.712, 0.5237], [0.767, 0.6129], [0.7615, 0.6966], [0.6924, 0.758],
+    [0.5863, 0.7937], [0.4719, 0.8017], [0.3689, 0.7823], [0.2852, 0.7391], [0.2279, 0.6759],
+    [0.204, 0.5963], [0.2206, 0.5043], [0.2849, 0.4035], [0.4031, 0.2983], [0.5484, 0.2162],
+    [0.6523, 0.214], [0.6577, 0.3093],
+  ];
   let eyeAnchor = [0.614, 0.459];
   let hairpinAnchor = [0.657, 0.31];
   let loaded = { open: null, wink: null, bgOpen: null, bgWink: null, lineart: null };
@@ -226,13 +235,25 @@
     if (b.meteorPath) meteorPath = b.meteorPath;
     if (b.eyeAnchor) eyeAnchor = b.eyeAnchor;
     if (b.hairpinAnchor) hairpinAnchor = b.hairpinAnchor;
-    const [openImg, winkImg, bgOpenImg, lineartImg] = await Promise.all([
-      loadImage(b.openUrl),
-      loadImage(b.winkUrl),
-      loadImage(b.bgOpenUrl),
-      loadImage(b.lineartUrl),
+    if (b.openUrl) {
+      const [openImg, winkImg, bgOpenImg, lineartImg] = await Promise.all([
+        loadImage(b.openUrl),
+        loadImage(b.winkUrl),
+        loadImage(b.bgOpenUrl),
+        loadImage(b.lineartUrl),
+      ]);
+      loaded = { open: openImg, wink: winkImg, bgOpen: bgOpenImg, bgWink: winkImg, lineart: lineartImg };
+      return;
+    }
+
+    const [openImg, winkImg, bgOpenImg, bgWinkImg, lineartImg] = await Promise.all([
+      loadImage("assets/gemini_cat_open_rgba.png"),
+      loadImage("assets/gemini_cat_wink_rgba.png"),
+      loadImage("assets/gemini_cat_bg_open.png"),
+      loadImage("assets/gemini_cat_bg_wink.png"),
+      loadImage("assets/gemini_cat_lineart.png"),
     ]);
-    loaded = { open: openImg, wink: winkImg, bgOpen: bgOpenImg, bgWink: winkImg, lineart: lineartImg };
+    loaded = { open: openImg, wink: winkImg, bgOpen: bgOpenImg, bgWink: bgWinkImg, lineart: lineartImg };
   }
 
   function sampleMeteor(u) {

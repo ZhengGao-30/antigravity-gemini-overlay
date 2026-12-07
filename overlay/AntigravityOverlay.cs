@@ -177,7 +177,7 @@ namespace AntigravityOverlayApp
     public static class OverlayProgram
     {
         private static readonly string AntigravityExe = ResolveAntigravityExe();
-        private static readonly string LogPath = Path.Combine(Path.GetTempPath(), "antigravity_overlay.log");
+        private static string _logPath = Path.Combine(Path.GetTempPath(), "antigravity_overlay.log");
         private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
         private const string RunValueName = "AntigravityGeminiOverlay";
 
@@ -213,7 +213,7 @@ namespace AntigravityOverlayApp
         {
             try
             {
-                File.AppendAllText(LogPath, DateTime.Now.ToString("HH:mm:ss.fff ") + msg + Environment.NewLine);
+                File.AppendAllText(_logPath, DateTime.Now.ToString("HH:mm:ss.fff ") + msg + Environment.NewLine);
             }
             catch { }
         }
@@ -223,7 +223,10 @@ namespace AntigravityOverlayApp
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             string p1 = Path.Combine(local, "Programs", "antigravity", "Antigravity.exe");
             if (File.Exists(p1)) return p1;
-            return Path.Combine(local, "Programs", "Antigravity", "Antigravity.exe");
+            string p2 = Path.Combine(local, "Programs", "Antigravity", "Antigravity.exe");
+            if (File.Exists(p2)) return p2;
+            string progFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+            return Path.Combine(progFiles, "Antigravity", "Antigravity.exe");
         }
 
         private static void ApplyClickThroughAll()
@@ -600,7 +603,9 @@ namespace AntigravityOverlayApp
             {
                 Log("InitWebViewAsync start");
                 string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-                string userData = Path.Combine(Path.GetTempPath(), "antigravity_overlay_wv2");
+                string userData = _verifyOutDir != null
+                    ? Path.Combine(_verifyOutDir, "_wv2_userdata")
+                    : Path.Combine(Path.GetTempPath(), "antigravity_overlay_wv2");
                 var opts = new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required");
                 var env = await CoreWebView2Environment.CreateAsync(null, userData, opts);
                 Log("CoreWebView2Environment created");
@@ -754,9 +759,6 @@ namespace AntigravityOverlayApp
             try { NativeMethods.SetProcessDpiAwarenessContext((IntPtr)(-4)); }
             catch { try { NativeMethods.SetProcessDPIAware(); } catch { } }
 
-            try { File.WriteAllText(LogPath, ""); } catch { }
-            Log("Main start");
-
             bool noLaunch = false;
             var passArgs = new List<string>();
             for (int i = 0; i < args.Length; i++)
@@ -769,6 +771,15 @@ namespace AntigravityOverlayApp
                 }
                 else passArgs.Add("\"" + args[i].Replace("\"", "\\\"") + "\"");
             }
+
+            if (_verifyOutDir != null)
+            {
+                if (!Directory.Exists(_verifyOutDir)) Directory.CreateDirectory(_verifyOutDir);
+                _logPath = Path.Combine(_verifyOutDir, "verify.log");
+            }
+
+            try { File.WriteAllText(_logPath, ""); } catch { }
+            Log("Main start");
 
             if (_verifyOutDir != null)
             {

@@ -74,7 +74,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 ```
 
 ### Browser Preview & `.webm` Export
-Serve the project locally to preview in any modern browser or export a 60 FPS `.webm` video:
+Double-click `index.html` directly in any modern browser to preview the animation, or serve it locally if you want to use the **Export `.webm`** button:
 
 ```powershell
 python -m http.server 8080

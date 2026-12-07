@@ -74,7 +74,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 ```
 
 ### 网页端独立预览 / 导出视频
-可直接通过本地静态服务器打开 `index.html`（或直接双击用浏览器打开需先用 `scripts/process_assets.py` 生成本地 `assets_bundle.js`）：
+可直接双击 `index.html` 在浏览器中预览开场动画与半透明效果；如需在预览栏点击 **导出 `.webm` 视频**（浏览器安全策略要求 `http://localhost` 同源），可通过本地静态服务器打开：
 
 ```powershell
 python -m http.server 8080
