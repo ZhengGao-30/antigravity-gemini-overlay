@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity — Gemini猫娘启动动画</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage" aria-label="Antigravity 启动动画舞台">
+    <canvas id="boot-canvas"></canvas>
+
+    <footer id="hud" class="bar" aria-label="播放控制栏">
+      <div class="bar-left">
+        <span class="bar-title">Gemini · Antigravity</span>
+        <span class="bar-note">猫娘叠加预览</span>
+      </div>
+
+      <div class="bar-actions">
+        <button id="btn-replay" class="btn btn-primary" type="button">重播</button>
+        <button id="btn-mock" class="btn" type="button" aria-pressed="true">模拟界面叠加: 开</button>
+        <button id="btn-sound" class="btn" type="button" aria-pressed="true">音效: 开</button>
+        <button id="btn-fullscreen" class="btn" type="button">全屏</button>
+        <button id="btn-export" class="btn" type="button">导出 .webm</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      document.write('<script src="assets_bundle.js"><\/script>');
+    }
+  </script>
+  <script src="animation.js"></script>
+</body>
+</html>
